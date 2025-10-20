@@ -18,7 +18,7 @@ interface GastoDao {
     @Query("SELECT SUM(monto) FROM gastos_table")
     fun getTotalGastos(): Flow<Double?>
 
-    @Query("SELECT SUM(monto) FROM gastos_table WHERE categoria = :categoria AND fecha >= :inicioMes AND fecha <= :finalMes")
-    suspend fun getTotalPorCategoriaYMes(categoria: String, inicioMes: Long, finalMes: Long): Double?
+    @Query("SELECT SUM(monto) FROM gastos_table WHERE categoria = :categoria AND strftime('%Y', fecha / 1000, 'unixepoch') = :anio AND strftime('%m', fecha / 1000, 'unixepoch') = :mes")
+    suspend fun getTotalGastado(categoria: String, anio: String, mes: String): Double?
 
 }

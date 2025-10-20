@@ -4,6 +4,7 @@ package com.cibertec.exament2axeldelsolar.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.cibertec.exament2axeldelsolar.dao.GastoDao
 import com.cibertec.exament2axeldelsolar.data.Gasto
 import com.cibertec.exament2axeldelsolar.repository.GastoRepository
 import kotlinx.coroutines.flow.*
@@ -17,6 +18,9 @@ class GastoViewModel (private val repository: GastoRepository): ViewModel() {
         initialValue = emptyList()
     )
 
+    suspend fun getTotalGastadoEnMes(categoria: String, anio: Int, mes: Int): Double {
+        return repository.getTotalGastado(categoria, anio, mes)
+    }
 
     fun insert(gasto:Gasto) {
         viewModelScope.launch{
